@@ -33,7 +33,7 @@
 
 Das Paket ist als **Git Submodul** konzipiert: es lebt in einem eigenen Repository und wird in jedes Projekt-Repo eingebunden, ohne Code zu duplizieren.
 
-<!-- SCREENSHOT: Demo-Abbildung (Fy vs. Slip Angle, dark mode) -->
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/449a4ad6-5b9d-47d4-8d05-7f1ceca294b4" />
 > 📸 *Screenshot: Demo 1 — Lateral Force vs. Slip Angle*
 
 ---
