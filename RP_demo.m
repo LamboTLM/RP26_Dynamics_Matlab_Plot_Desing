@@ -17,15 +17,11 @@ SA_deg  = linspace(-15, 15, 300);
 SR      = linspace(-0.3, 0.3, 300);
 Fz_vals = [500, 1000, 1500, 2000];
 
-mf_fy = @(a_rad, Fz) Fz .* 1.0e-3 .* ...
-    sin(1.3 .* atan(10.*a_rad + 1.5.*(10.*a_rad - atan(10.*a_rad))));
-mf_fx = @(k, Fz) Fz .* 0.95e-3 .* ...
-    sin(1.3 .* atan(10.*k + 1.5.*(10.*k - atan(10.*k))));
+mf_fy = @(a_rad, Fz) Fz .* 1.0e-3 .* sin(1.3 .* atan(10.*a_rad + 1.5.*(10.*a_rad - atan(10.*a_rad))));
+mf_fx = @(k, Fz) Fz .* 0.95e-3 .* sin(1.3 .* atan(10.*k + 1.5.*(10.*k - atan(10.*k))));
 
-
-%% =========================================================================
 %% DEMO 1 — Lateral Force vs. Slip Angle
-%% =========================================================================
+
 [fig1, ax1] = RP.newFig( ...
     'Title',     'Lateral Force vs. Slip Angle', ...
     'Size',      [920 580], ...
@@ -46,9 +42,9 @@ yline(ax1, 0, '--', 'Color', c.axis, 'Alpha', 0.5, 'HandleVisibility', 'off');
 xlim(ax1, [-15 15]);
 RP.addLogo(ax1, 'Alpha', 0.07);
 
-%% =========================================================================
+
 %% DEMO 2 — Subplots 1x2: Fy + Fx
-%% =========================================================================
+
 [fig2, ax2] = RP.newFig( ...
     'Title',     '01 Tire Forces', ...
     'Size',      [1100 540], ...
@@ -74,9 +70,9 @@ RP.addLogo(axFy, 'Alpha', 0.07);
 RP.addLogo(axFx, 'Alpha', 0.07);
 
 
-%% =========================================================================
+
 %% DEMO 3 — GGV Friction Ellipse mit Dynamics Colormap (teal)
-%% =========================================================================
+
 [fig3, ax3] = RP.newFig( ...
     'Title',     'GGV — Friction Ellipse', ...
     'Size',      [640 620], ...
@@ -101,10 +97,10 @@ xline(ax3, 0, '--', 'Color', c.axis, 'Alpha', 0.4, 'HandleVisibility', 'off');
 yline(ax3, 0, '--', 'Color', c.axis, 'Alpha', 0.4, 'HandleVisibility', 'off');
 
 
-%% =========================================================================
+
 %% DEMO 4 — MF6.2 Fit vs. TTC Raw Data
 %%   c.teal = Messdaten | c.red (#C72229) = Fit — brand highlight
-%% =========================================================================
+
 [fig4, ax4] = RP.newFig( ...
     'Title',     'MF6.2 Fit vs. TTC Raw Data', ...
     'Size',      [880 560], ...
@@ -131,9 +127,9 @@ ylabel(ax4, '$F_y$ [N]');
 legend(ax4, 'Location', 'southeast', 'Interpreter', 'none');
 
 
-%% =========================================================================
+
 %% DEMO 5 — Diverging Colormap (Balance-Map, signed Residuals)
-%% =========================================================================
+
 [fig5, ax5] = RP.newFig( ...
     'Title',     'Balance Map — Diverging Colormap', ...
     'Size',      [760 560], ...
@@ -155,9 +151,9 @@ cb2.Color    = c.axis;
 ylabel(cb2, 'Signed value [-]', 'Interpreter', 'none', 'Color', c.text);
 
 
-%% =========================================================================
+
 %% Optional Export
-%% =========================================================================
+
 % outDir = fullfile(pwd, 'plots_export');
 % RP.export(fig1, 'Fy_vs_SA',       'OutDir', outDir);
 % RP.export(fig2, 'Fy_Fx_Subplots', 'OutDir', outDir);
